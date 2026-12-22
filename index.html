@@ -128,7 +128,7 @@ body.padmode #tbo,body.padmode #joy,body.padmode #jump,body.padmode #slide,body.
 #menu button.on{background:rgba(95,208,255,.25)!important;border-color:#8ff0ff!important;color:#fff}
 #garage,#outfit,#weapons{max-width:none!important;padding:10px;border-radius:14px;background:rgba(0,0,0,.22)}
 #mp{width:auto!important;padding:0!important;border:0!important;align-items:stretch!important}#mp>b{font:700 14px system-ui;opacity:.9}
-#menu .card>p{display:none}kbd.kp{display:inline-block;min-width:1.35em;padding:0 .35em;margin-right:.15em;border-radius:.35em;background:rgba(255,255,255,.92);color:#141414;font:800 .82em/1.45 system-ui;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.35);vertical-align:.08em}
+#menu .card>p{display:none}#padCur{position:fixed;left:-3px;top:-2px;z-index:200;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));will-change:transform}#menu .padHover{outline:3px solid #ffd23a!important;outline-offset:2px}kbd.kp{display:inline-block;min-width:1.35em;padding:0 .35em;margin-right:.15em;border-radius:.35em;background:rgba(255,255,255,.92);color:#141414;font:800 .82em/1.45 system-ui;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.35);vertical-align:.08em}
 kbd.kp.ps0{background:#7aa7ff;color:#fff}kbd.kp.ps1{background:#ff6b6b;color:#fff}kbd.kp.ps2{background:#ff8ad8;color:#fff}kbd.kp.ps3{background:#4fd18b;color:#fff}
 #hint kbd.kp{font-size:.78em}.volPct{min-width:42px;text-align:right;font:700 12px system-ui;opacity:.75}
 #menu .mcol{display:contents}#playSec{order:1}#perSec{order:2}#onSec{order:3}#ctlSec{order:4}#setSec{order:5}#menu .card>h1{order:-2}#menu .card>#mCont{order:-1}#rLobby,#wPage,#sPage,#kPage{order:6}
@@ -1502,7 +1502,7 @@ function pose(dt){
 
 let last=performance.now();
 const menu=document.getElementById('menu'),emoPanel=document.getElementById('emoPanel');let menuOpen=true,started=false;
-function closeMenu(){if(typeof closeSafe==='function')closeSafe();if(typeof closeRaceLobby==='function'&&lobbyOn)closeRaceLobby();if(typeof closeWardrobe==='function'&&wardOn)closeWardrobe();if(typeof closeShop==='function')closeShop();menuOpen=false;menu.style.display='none';started=true;document.getElementById('mCont').style.display='block'}
+function closeMenu(){if(typeof pcShow==='function')pcShow(false);if(typeof closeSafe==='function')closeSafe();if(typeof closeRaceLobby==='function'&&lobbyOn)closeRaceLobby();if(typeof closeWardrobe==='function'&&wardOn)closeWardrobe();if(typeof closeShop==='function')closeShop();menuOpen=false;menu.style.display='none';started=true;document.getElementById('mCont').style.display='block'}
 document.getElementById('mLv').addEventListener('click',()=>{initAudio();closeMenu();loadLevel(0)});
 document.getElementById('mCity').addEventListener('click',()=>{initAudio();closeMenu();loadCity();showBanner('Ciudad',1400)});document.getElementById('mAir').addEventListener('click',()=>{initAudio();closeMenu();arMenu()});document.getElementById('mFree').addEventListener('click',()=>{initAudio();closeMenu();loadFree();showBanner('Modo libre',1400)});
 {const ls=document.getElementById('lvSel');ls.innerHTML=LEVELS.map((L,i)=>'<button data-l="'+i+'" title="'+L.name+'">'+(i+1)+'</button>').join('');
@@ -3068,10 +3068,10 @@ function pollPad(dt){let gs=[];try{gs=navigator.getGamepads?Array.from(navigator
   if(padDbgT>0){padDbgT-=dt||0.016;const on=cur.map((v,i)=>v?i:null).filter(v=>v!==null);hint.style.opacity=1;
     hint.textContent='Mando: '+(pads[0].id||'?').slice(0,40)+' · '+(pads[0].mapping||'sin mapeo')+' · botones: '+(on.join(',')||'–')+' · stick: '+lx.toFixed(1)+','+ly.toFixed(1);if(padDbgT<=0)hint.style.opacity=0}
   if(pr(9)){if(menuOpen&&started)closeMenu();else if(!menuOpen)openMenu()}
-  if(menuOpen){if(padCapture(cur,padPrev,dt)){padPrev=cur;return null}padNavT-=dt||0.016;const sy=sum('ly'),sx=sum('lx');let nav=0;
-    if(pr(12)||pr(14))nav=-1;else if(pr(13)||pr(15))nav=1;else if((Math.abs(sy)>0.6||Math.abs(sx)>0.6)&&padNavT<=0){nav=(Math.abs(sy)>Math.abs(sx)?sy:sx)>0?1:-1;padNavT=0.22}
-    if(Math.abs(sy)<0.3&&Math.abs(sx)<0.3)padNavT=0;if(nav)menuNav(nav);
-    if(pr(0)){initAudio();const f=document.activeElement;if(f&&menu.contains(f)&&f.tagName==='BUTTON')f.click();else(started?document.getElementById('mCont'):document.getElementById('mFree')).click()}
+  if(menuOpen){if(padCapture(cur,padPrev,dt)){padPrev=cur;return null}padNavT-=dt||0.016;const sy=sum('ly'),sx=sum('lx');let nav=0;padCursor(dt,sx,sy,sum('ry'));
+    if(pr(12)||pr(14))nav=-1;else if(pr(13)||pr(15))nav=1;
+    if(nav){pcShow(false);menuNav(nav)}
+    if(pr(0)&&PC.on){initAudio();padCursorClick()}else if(pr(0)){initAudio();const f=document.activeElement;if(f&&menu.contains(f)&&f.tagName==='BUTTON')f.click();else(started?document.getElementById('mCont'):document.getElementById('mFree')).click()}
     if(pr(1)&&started)closeMenu();padPrev=cur;return null}
   if(cur[4]&&!driving){if(!wheel.on)wheelOpen('pad');wheelPick(sum('rx'),sum('ry'),0.45)}else if(wheel.src==='pad')wheelClose(true);
   if(rx||ry||cur.some(Boolean))idleT=0;if((rx||ry)&&!wheel.on){yaw-=rx*(dt||0.016)*2.6;pitch=clamp(pitch+ry*(dt||0.016)*1.8,aimB>0.5?-0.6:-0.15,1.15);manualCam=true;manualT=1.5}
@@ -3385,7 +3385,7 @@ function drawCtl(){const T=document.getElementById('ctlTabs'),B=document.getElem
   if(CTL.tab==='kb'){KACT.forEach(a=>row(a[1],CTL.cap===a[0]?'Apretá una tecla…':keyName(kCode(a)),CTL.cap===a[0],()=>{CTL.cap=CTL.cap===a[0]?null:a[0];drawCtl()}));
     const n=document.createElement('small');n.className='ctlNote';n.textContent='Tocá una acción y apretá la tecla nueva. Esc cancela. Las flechas y el clic del mouse siguen funcionando.';B.appendChild(n);
     foot('Restablecer teclas',()=>{CTL.kb={};CTL.cap=null;ctlMap();ctlSave();drawCtl()})}
-  else if(CTL.tab==='pad'){PACT.forEach(a=>row(a[1],CTL.pcap===a[0]?'Apretá un botón…':PNAME[padPhys(a[2])],CTL.pcap===a[0],()=>{CTL.pcap=CTL.pcap===a[0]?null:a[0];CTL.pcapT=0.3;drawCtl()}));
+  else if(CTL.tab==='pad'){PACT.forEach(a=>row(a[1],CTL.pcap===a[0]?'Apretá un botón…':(typeof padName==='function'?padName(padPhys(a[2])):PNAME[padPhys(a[2])]),CTL.pcap===a[0],()=>{CTL.pcap=CTL.pcap===a[0]?null:a[0];CTL.pcapT=0.3;drawCtl()}));
     const n=document.createElement('small');n.className='ctlNote';n.textContent='Elegí una acción y apretá el botón del mando que quieras. Start abre el menú y la cruceta hace emotes.';B.appendChild(n);
     foot('Restablecer mando',()=>{CTL.pp=[];CTL.pcap=null;ctlSave();drawCtl()})}
   else{const n=document.createElement('small');n.className='ctlNote';n.textContent='Mové los botones de la pantalla a donde te quede más cómodo y cambiá su tamaño.';B.appendChild(n);
@@ -3495,6 +3495,26 @@ function drawVol(){const B=document.getElementById('volBox');if(!B)return;B.inne
 drawVol();
 window.__bb={MUS:()=>MUS,INP:()=>INP};
 
+/* ---------- Cursor con el stick del mando en el menú ---------- */
+const PC={x:innerWidth/2,y:innerHeight/2,on:false,el:null,hov:null,idle:0};
+function pcEl(){if(!PC.el){const d=document.createElement('div');d.id='padCur';d.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 2 L3 20 L8 15.5 L11.5 22.5 L14.6 21 L11.2 14.2 L18 14.2 Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';document.body.appendChild(d);PC.el=d}return PC.el}
+function pcShow(on){if(PC.on===on)return;PC.on=on;pcEl().style.display=on?'block':'none';if(!on)pcHover(null)}
+function pcHover(t){if(PC.hov===t)return;if(PC.hov)PC.hov.classList.remove('padHover');PC.hov=t;if(t)t.classList.add('padHover')}
+function pcTarget(){const e=document.elementFromPoint(PC.x,PC.y);if(!e)return null;const t=e.closest('button,input,select,textarea,label,[data-k]');return t&&!t.disabled?t:null}
+function pcScroller(t){let n=t||document.elementFromPoint(PC.x,PC.y);while(n&&n!==document.body){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+2)return n;n=n.parentElement}return document.querySelector('#menu .card')}
+function padCursor(dt,lx,ly,ry){const m=Math.hypot(lx,ly);dt=Math.min(dt||0.016,0.05);
+  if(m>0.18){if(!PC.on){const f=document.activeElement;if(f&&menu.contains(f)&&f.getBoundingClientRect){const r=f.getBoundingClientRect();if(r.width){PC.x=r.left+r.width/2;PC.y=r.top+r.height/2}}pcShow(true)}
+    const k=(m-0.18)/0.82,sp=(380+1300*Math.pow(k,1.6))*Math.min(1.6,Math.max(0.8,innerHeight/800));PC.x+=lx/m*k*sp*dt;PC.y+=ly/m*k*sp*dt}
+  PC.x=Math.max(2,Math.min(innerWidth-4,PC.x));PC.y=Math.max(2,Math.min(innerHeight-4,PC.y));
+  if(!PC.on)return;const sc=pcScroller(PC.hov);let v=0;if(Math.abs(ry)>0.2)v=ry*1100;else if(m>0.18){if(PC.y<50&&ly<0)v=-700*Math.min(1,-ly);else if(PC.y>innerHeight-50&&ly>0)v=700*Math.min(1,ly)}if(v&&sc)sc.scrollTop+=v*dt;
+  const el=pcEl();el.style.transform='translate('+PC.x+'px,'+PC.y+'px)';pcHover(pcTarget())}
+function padCursorClick(){if(!PC.on)return false;const t=pcTarget();if(!t)return true;
+  if(t.tagName==='INPUT'&&t.type==='range'){const r=t.getBoundingClientRect(),mn=+t.min||0,mx=+t.max||1,st=+t.step||0.01;let v=mn+(mx-mn)*Math.max(0,Math.min(1,(PC.x-r.left)/r.width));v=Math.round(v/st)*st;t.value=String(v);t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));return true}
+  if(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'){t.focus();return true}
+  t.focus&&t.focus({preventScroll:true});t.click();return true}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&PC.on&&(Math.abs(e.movementX)+Math.abs(e.movementY)>2))pcShow(false)},true);
+addEventListener('touchstart',()=>pcShow(false),{capture:true,passive:true});
+
 loadFree();setQMode(qMode);drawTracks();drawBots();drawLang();if(lang==='it')setLang('it');
 let errShownT=0;const errEl=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;bottom:8px;max-width:70vw;font:600 11px system-ui;color:#fff;background:rgba(180,30,40,.85);padding:6px 9px;border-radius:8px;z-index:99;display:none;pointer-events:none';document.body.appendChild(d);return d})();
 function safeErr(label,e){try{console.error(label,e)}catch(_){}const now=performance.now();if(now-errShownT>4000){errShownT=now;errEl.textContent='Error en '+label+': '+((e&&e.message)||e)+' (se recuperó solo; si se repite, mandale este mensaje a Claude)';errEl.style.display='block';setTimeout(()=>{errEl.style.display='none'},7000)}
@@ -3505,5 +3525,5 @@ renderer.setAnimationLoop(()=>{const n=performance.now();const rdt=(n-last)/1000
 }
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=202612222034").then(r=>{r.addEventListener("updatefound",()=>{const w=r.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){const b=document.createElement("button");b.textContent="Hay una versión nueva · tocá para actualizar";b.style.cssText="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#ffcc33;color:#1b1b1b;border:0;border-radius:10px;padding:10px 14px;font:800 14px system-ui";b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{})});</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=202612222054").then(r=>{r.addEventListener("updatefound",()=>{const w=r.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){const b=document.createElement("button");b.textContent="Hay una versión nueva · tocá para actualizar";b.style.cssText="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#ffcc33;color:#1b1b1b;border:0;border-radius:10px;padding:10px 14px;font:800 14px system-ui";b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{})});</script>
 </body></html>
