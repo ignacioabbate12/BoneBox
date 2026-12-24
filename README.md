@@ -35,20 +35,25 @@ Queda con su propio ícono, abre en pantalla completa y carga rápido aunque ten
 
 | Modo | Qué es |
 |---|---|
-| 🏃 **Parkour** | 20 niveles con portales, plataformas, checkpoints y jefes. |
-| 🌳 **Modo libre** | Un mapa abierto para explorar a pie, en auto, en avión o con la mochila cohete. |
+| 🏃 **Parkour** | 30 niveles en 2 mundos, con hielo, láseres, viento, aspas, jefes y medallas 🥇🥈🥉 por tiempo. |
+| 🌳 **Modo libre** | Un mapa abierto con día y noche, clima, moto, helicóptero, lancha y modo construir. |
 | 🏙️ **Ciudad** | Rascacielos, calles y un aeropuerto con aviones para volar. |
-| 🏁 **Carreras** | Carreras de autos de 3 vueltas contra bots o amigos, en varias pistas. |
+| 🏁 **Carreras** | Carreras de autos de 3 vueltas contra bots o amigos, con apuestas y repetición del final. |
 | ✈️ **Carreras de aviones** | Pasá por aros gigantes en un valle, disparale a tus rivales y no te estrelles. |
 | 💥 **Derby** | Chocá a los demás autos hasta que quede uno solo. |
-| ⚔️ **PvP online** | Peleá contra tus amigos. |
+| 🧟 **Zombis** | Juntá madera y piedra, armá tu fuerte (paredes, rampas, torres y pinchos) y aguantá las oleadas, solo o con tu sala. |
+| ⚽ **Fútbol con autos** | Partido de 3 minutos con pelota gigante: contra un bot o por equipos online (azul vs rojo). |
+| 🌋 **El piso es lava** | Trepá una torre antes de que la lava te alcance. |
+| ⚔️ **PvP online** | Duelos contra tus amigos y carreras de parkour con toda la sala. |
 
 ## ✨ Qué tiene
 
-- **Online con amigos**, hasta 4 jugadores, sin servidores ni cuentas: creás una sala, pasás el código y listo.
-- **Tienda** con skins, atuendos, armas, espadas y autos que se compran con las monedas que ganás jugando.
-- **Emotes** (Griddy, Floss, Gangnam y más).
-- **Autos y aviones** manejables, con turbo, cohetes y daño.
+- **Online con amigos**, hasta 4 jugadores, sin servidores ni cuentas: creás una sala, pasás el código y listo. Con chat rápido y tabla de puntajes.
+- **Progresión:** nivel de jugador, misiones diarias, logros, títulos y un pase de temporada gratis.
+- **Tienda** con skins, atuendos, armas, mascotas, efectos, mejoras y autos que se compran con las monedas que ganás jugando.
+- **Emotes** (Griddy, Floss, Gangnam, Zombi y más).
+- **Vehículos:** autos, moto, helicóptero, lancha, avión de papel y caza, con turbo y daño.
+- **Modo foto** con cámara libre y **vibración** del mando.
 - **Gráficos ajustables:** Ultra, Alta, Media, Baja o Automático, con sombras, niebla, bloom y oclusión ambiental.
 - **Controles configurables** para teclado y mando, y botones movibles en el celu.
 - **Idiomas:** español e italiano.
