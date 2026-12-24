@@ -36,7 +36,7 @@ Queda con su propio ícono, abre en pantalla completa y carga rápido aunque ten
 | Modo | Qué es |
 |---|---|
 | 🏃 **Parkour** | 30 niveles en 2 mundos, con hielo, láseres, viento, aspas, jefes y medallas 🥇🥈🥉 por tiempo. |
-| 🌳 **Modo libre** | Un mapa abierto con día y noche, clima, moto, helicóptero, lancha y modo construir. |
+| 🌳 **Modo libre** | Un mapa abierto con día y noche (se prenden los faros de los vehículos y los postes de luz), clima, moto, helicóptero y lancha. |
 | 🏙️ **Ciudad** | Rascacielos, calles y un aeropuerto con aviones para volar. |
 | 🏁 **Carreras** | Carreras de autos de 3 vueltas contra bots o amigos, con apuestas y repetición del final. |
 | ✈️ **Carreras de aviones** | Pasá por aros gigantes en un valle, disparale a tus rivales y no te estrelles. |
