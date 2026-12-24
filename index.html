@@ -1344,7 +1344,7 @@ function tryAction(dx,dz,loose,climb){
   const{b,t}=best,top=b.y1,diff=top-pos.y,t0=Math.max(t[0],0),at=d=>({x:pos.x+dx*d,z:pos.z+dz*d});
   if(diff<=1.35){
     const depth=t[1]-t0,o=at(t[1]+0.6),gy=groundAt(o.x,o.z,top+0.05);
-    if(depth<=2.4&&gy<=top+1e-3&&freeAt(o.x,o.z,gy)){start('vault',o,gy,top+0.22,0.36+depth*0.06,dx,dz);return true}
+    if(depth<=2.4&&gy<=top+1e-3&&gy>=Math.max(top-1.45,pos.y-0.6)&&freeAt(o.x,o.z,gy)){start('vault',o,gy,top+0.22,0.36+depth*0.06,dx,dz);return true}
     const n=at(t0+0.55),gn=groundAt(n.x,n.z,top+0.05);
     if(Math.abs(gn-top)<1e-3&&freeAt(n.x,n.z,top)){start('vault',n,top,top+0.15,0.3,dx,dz);act.b=b;return true}
   }else if(climb&&diff<=2.55){
@@ -4535,5 +4535,5 @@ renderer.setAnimationLoop(()=>{const n=performance.now();const rdt=(n-last)/1000
 }
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=202612242207").then(r=>{r.addEventListener("updatefound",()=>{const w=r.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){const b=document.createElement("button");b.textContent="Hay una versión nueva · tocá para actualizar";b.style.cssText="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#ffcc33;color:#1b1b1b;border:0;border-radius:10px;padding:10px 14px;font:800 14px system-ui";b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{})});</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js?v=202612242224").then(r=>{r.addEventListener("updatefound",()=>{const w=r.installing;w&&w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller){const b=document.createElement("button");b.textContent="Hay una versión nueva · tocá para actualizar";b.style.cssText="position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:#ffcc33;color:#1b1b1b;border:0;border-radius:10px;padding:10px 14px;font:800 14px system-ui";b.onclick=()=>location.reload();document.body.appendChild(b)}})})}).catch(()=>{})});</script>
 </body></html>
